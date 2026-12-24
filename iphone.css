@@ -4,6 +4,8 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
    A page as tall as the whole screen gets the place back: 100% and the lower edge are right again (measured with mac/site/measure.html). */
 html{min-height:100lvh}
 body{position:fixed;inset:0;height:100lvh;-webkit-touch-callout:none}
+/* iOS 27 shades the upper edge down to about 34 points below the clock line: the number stands under the shade */
+@media (min-height:700px){header{padding-top:calc(env(safe-area-inset-top) + 24px)}}
 .tick{position:absolute;inset:0;touch-action:none;cursor:pointer}
 .tick input{position:absolute;width:1px;height:1px;margin:0;visibility:hidden}
 .still .tick{display:none}

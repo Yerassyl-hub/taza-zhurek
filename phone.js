@@ -14,10 +14,11 @@
   let reg = null, looked = Date.now();
   const ready = 'serviceWorker' in nav ? nav.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => { reg = r; swap(); return nav.serviceWorker.ready; }) : Promise.reject(new Error('no worker here'));
   ready.catch(() => {});
-  /** A new version is fetched while the person says dhikr and takes over at the next entry. */
+  /** A new version is fetched while the person says dhikr and takes over at the next entry, never under a finger that is already counting: a busy phone needs its time for the change. */
+  let begun = false; addEventListener('pointerdown', () => { begun ||= !!window.app; }, true);
   function swap() {
     if (!reg?.waiting) return;
-    nav.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); reg.waiting.postMessage('go');
+    nav.serviceWorker.addEventListener('controllerchange', () => { if (!begun) location.reload(); }, { once: true }); reg.waiting.postMessage('go');
   }
 
   /* ---------- a second copy of the progress ---------- */
@@ -97,7 +98,7 @@
   nav.storage?.persist?.().catch(() => {});
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { if (timer) settle(); put(); return; }
-    clear(); pause = 0; swap(); if (Date.now() - looked > 3600e3) { looked = Date.now(); reg?.update().catch(() => {}); }
+    clear(); pause = 0; begun = false; swap(); if (Date.now() - looked > 3600e3) { looked = Date.now(); reg?.update().catch(() => {}); }
   });
   addEventListener('online', () => { if (want && pause) { pause = 0; settle(); } });
   addEventListener('pagehide', put); clear();

@@ -4,12 +4,12 @@
  * tools/pack.py puts the number of the version and the fingerprints of all files between the marks.
  */
 const V = {
- "code": 2,
- "mark": "f5a3183d",
+ "code": 3,
+ "mark": "21c85404",
  "files": {
   "app.html": "57d556ec71b6b318fde490a7085fd0d92e017917530db11e4cd527cde63d07a0",
-  "phone.js": "9b207ba75207e98f7e601abd197c55e833b420e0afd8fde139d5447267773997",
-  "iphone.css": "54e26b69626d945bb4986c1e413fdf23ec3c19ff5d33ad0646e05f2e5103838b",
+  "phone.js": "97c0faf30ae3abef0ea0987fbe7d5f6b3cdeb2905c4da7ec089e50278e220ff6",
+  "iphone.css": "c54accb882a0be22b8f1d976daaa3ecf359151e4ff80f8d87f447557ba89ced1",
   "kk.webmanifest": "4ee4e123808f17b0a08b4ad80e1f3f6bbb63e45e5e7373a52c88113a01f60886",
   "ru.webmanifest": "2c4f786f2f26c994135aa8f4ee28ad0d262002cd688082dd24c4916cdae7c29c",
   "icons/180.png": "4d90d62b5a373c64494030bfdbbd417577c06ad132694c4138946848ddac9eed",
@@ -23,7 +23,7 @@ const V = {
   "heart.wasm": "bd79d933ee86e77d7d14f05ec44bbf99a5b3d6a3f46789fbff4033ab7b0a3d51",
   "fonts/amiri.woff2": "aa688a5e8ec3d4098fa47d12a8ebe6f4aeedc9a2e4c5f7c40cd806a488fed9f7",
   "fonts/nunito-cyr.woff2": "6a01fa7e25f27a25b9fb6595cd4b628a5481351d11ff207791a4fd145e568123",
-  "fonts/nunito-kk.woff2": "c554c2d62c5eb246475cccf5fbff2fd4ca5fe6b8fdb644204ac2f590aa1642e3",
+  "fonts/nunito-kk.woff2": "d1f73c9068f0cdbbe4b2c7c79735237adc4565cec9c3c9a1061790a98a908c05",
   "fonts/nunito-lat.woff2": "c93532069981d9522f8673f094d95a416b5851280e1def153ffdb51f87369af0"
  }
 };
