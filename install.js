@@ -13,8 +13,9 @@
   const foreign = apple && (!/Safari\//.test(ua) || !/Version\//.test(ua) || /Telegram|Instagram|FBAN|FBAV|WhatsApp|VK|musical_ly|Bytedance/i.test(ua));
   const inside = android && /; wv\)|Instagram|FBAN|FBAV|musical_ly|Bytedance|Telegram|WhatsApp|VK/i.test(ua);
 
-  /** The buttons are called as this iPhone calls them: Russian, otherwise English. There is no iPhone in Kazakh. */
+  /** The buttons are called as this iPhone calls them (words from Apple's own tables, mac/names.py). A phone in any other language shows the Russian names. */
   const N = /^en/i.test(nav.language) ? { share: 'Share', more: 'View More', home: 'Add to Home Screen', add: 'Add', at: 'Home Screen' }
+    : /^kk/i.test(nav.language) ? { share: 'Бөлісу', more: 'Жаю', home: 'Басты экранға қосу', add: 'Қосу', at: 'Басты' }
     : { share: 'Поделиться', more: 'Показать больше', home: late ? 'Добавить на экран \u2060„Домой“' : 'На экран \u2060„Домой“', add: 'Добавить', at: 'Домой' };
   const q = (s) => `<b>«${s}»</b>`, share = `${q(N.share)} <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg>`, home = `${q(N.home)} <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208Zm-32-80a8,8,0,0,1-8,8H136v32a8,8,0,0,1-16,0V136H88a8,8,0,0,1,0-16h32V88a8,8,0,0,1,16,0v32h32A8,8,0,0,1,176,128Z"/></svg>`;
   const url = (i) => `<i class="url">${i}<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></svg></i>`, hit = (i) => `<b class="hit">${i}</b>`;
