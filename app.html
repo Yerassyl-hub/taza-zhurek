@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Таза жүрек</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="description" content="Әр зікір жүректі тазартады. Каждый зікір очищает сердце.">
+<meta name="theme-color" content="#0d0c0c">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Таза жүрек">
+<link rel="manifest" href="kk.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/320x568@2.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/375x667@2.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/375x812@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/390x844@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/393x852@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/402x874@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/414x736@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/414x896@2.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/414x896@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/420x912@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/428x926@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/430x932@3.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/440x956@3.png">
+<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="glue.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="sound.js"><link rel="modulepreload" href="cloud.js">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="iphone.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="hit" role="button" tabindex="0" aria-label="Зікір"></div>
+
+<header>
+  <button id="bLang" class="chip" type="button" hidden>Русский</button>
+  <button id="bStat" class="chip" type="button"><b id="today">0</b> <span data-t="today">бүгін</span></button>
+  <p id="num" aria-live="off"><b>0</b><span></span></p>
+  <button id="bSet" class="chip round" type="button" aria-label="Баптаулар"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+</header>
+
+<section id="low">
+  <svg id="beads" viewBox="0 0 332 44" aria-hidden="true"></svg>
+  <div id="words">
+    <p class="ar" lang="ar" dir="rtl"></p>
+    <p class="tr"></p>
+    <p class="me"></p>
+  </div>
+  <div id="card" hidden>
+    <h1></h1>
+    <p class="ar" lang="ar" dir="rtl"></p>
+    <p class="me"></p>
+    <button id="bGo" class="main" type="button"></button>
+    <p class="hint"></p>
+  </div>
+  <div id="foot">
+    <button id="bProg" class="chip" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+    <button id="bNew" class="chip" type="button" hidden></button>
+  </div>
+</section>
+<p id="toast" role="status"></p>
+
+<dialog id="sheet"><div id="body"></div></dialog>
+<p id="wait">Таза жүрек</p>
+<script src="phone.js"></script>
+</body>
+</html>
+
